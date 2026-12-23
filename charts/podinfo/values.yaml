@@ -5,7 +5,7 @@ nameOverride: ""
 fullnameOverride: ""
 namespaceOverride: ""
 
-replicaCount: 1 # @schema type:[integer, string];minimum:0
+replicaCount: 2 # @schema type:[integer, string];minimum:0
 logLevel: info # @schema enum:[debug, info, warn, error, fatal, panic]
 # @schema type:[string, null]
 host: #0.0.0.0
@@ -26,7 +26,7 @@ prefix: / # @schema type:[string, null]
 ui:
   # the background color, blue is "#1f4e8c" and green is "#17694f"
   color: "#1f4e8c" # @schema type:[string, number, boolean]
-  message: "" # @schema type:[string, number, boolean]
+  message: "Hello from AI Factory on ANSR" # @schema type:[string, number, boolean]
   logo: ""
 
 # failure conditions
@@ -403,7 +403,8 @@ podAnnotations: {} # @schema additionalProperties: true
 topologySpreadConstraints: []
 
 # Disruption budget will be configured only when the replicaCount is greater than 1
-podDisruptionBudget: {} # @schema additionalProperties: true
+podDisruptionBudget: # @schema additionalProperties: true
+  minAvailable: 1
 #  maxUnavailable: 1
 
 # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
